@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Kawaii Bakery - Outsourced Ingredient</title>
+
+    <style>
+        body {
+            background-color: #ffe6f2;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #d63384;
+            margin-bottom: 16px;
+        }
+
+        .form-control {
+            width: 320px;
+            padding: 6px;
+        }
+
+        .error-box {
+            margin-top: 12px;
+            padding: 10px;
+            border: 1px solid #dc3545;
+            background: #fff0f3;
+            width: 340px;
+        }
+
+        .error-box li {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .btn {
+            padding: 6px 10px;
+            border: none;
+            background: #d63384;
+            color: white;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Outsourced Ingredient Detail</h1>
+
+<form th:action="@{/showFormAddOutPart}" th:object="${outsourcedpart}" method="POST">
+
+    <input type="hidden" th:field="*{id}" />
+
+    <p><input type="text" th:field="*{name}" placeholder="Name" class="form-control" /></p>
+
+    <p><input type="text" th:field="*{price}" placeholder="Price" class="form-control" /></p>
+
+    <p><input type="text" th:field="*{inv}" placeholder="Inventory" class="form-control" /></p>
+
+    <p><input type="text" th:field="*{companyName}" placeholder="Company Name" class="form-control" /></p>
+
+    <p><input type="text" th:field="*{minInv}" placeholder="Minimum Inventory" class="form-control" /></p>
+
+    <p><input type="text" th:field="*{maxInv}" placeholder="Maximum Inventory" class="form-control" /></p>
+
+
+    <div th:if="${#fields.hasErrors('*')}" class="error-box">
+        <ul>
+            <li th:each="err : ${#fields.errors('*')}" th:text="${err}"></li>
+        </ul>
+    </div>
+
+
+    <p><input type="submit" value="Submit" class="btn" /></p>
+</form>
+
+<a th:href="@{/mainscreen}">Back to Main Screen</a>
+
+</body>
+</html>
